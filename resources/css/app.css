@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+        @apply fixed bottom-8 right-8 w-15 h-15 bg-[#25d366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg z-[1100] transition-all duration-300;
+    }
+
+    .whatsapp-float:hover {
+        @apply scale-110 -translate-y-1;
+    }
+
+    .whatsapp-tooltip {
+        @apply absolute right-20 bg-gray-800 text-white px-4 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 invisible transition-all duration-300;
+    }
+
+    .whatsapp-float:hover .whatsapp-tooltip {
+        @apply opacity-100 visible;
+    }
+
+    /* Glassmorphism */
+    .glass-card {
+        @apply bg-white/70 backdrop-blur-md border border-white/20;
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+        @apply rounded bg-gray-200;
+        background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+        background-size: 200% 100%;
+        animation: 1.5s shine linear infinite;
+    }
+
+    @keyframes shine {
+        to { background-position-x: -200%; }
+    }
+
+    /* Modern Card */
+    .card-modern {
+        @apply bg-white rounded-[20px] border border-slate-200 shadow-sm transition-all duration-300;
+    }
+
+    .card-modern:hover {
+        @apply -translate-y-1 shadow-xl;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-emerald-500; }
